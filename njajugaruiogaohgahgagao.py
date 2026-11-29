@@ -6,6 +6,8 @@ peliculasxdd = {
     "Lupita tiktok y sus 30 pesos": 50,
     "USB mágico": 90000000
 }
+contraseña = 001122
+
 # Comprador
 
 print("¿Eres admin o comprador?")
@@ -26,7 +28,8 @@ if user == "comprador":
             print("Compra realizada con éxito.")
         else:
             print("Compra cancelada. :[")
-
+    else: 
+        print("No tenemos esa pelicula, ni modo")
 #Ya, falta el admin, recomiendo que le pongas contraseña ya que ps no queremos que cualquiera sea admin, ¿no? xd
 
 # Administrador
