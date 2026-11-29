@@ -6,15 +6,8 @@ peliculasxdd = {
     "Lupita tiktok y sus 30 pesos": 50,
     "USB mágico": 90000000
 }
-<<<<<<< HEAD
-# Faltan botones para elegir si eres comprador y admin
 # Comprador
 
-# Administrador
-
-=======
-
-#Aca los botones :)
 print("¿Eres admin o comprador?")
 print("Escribe 'admin' si eres admin o 'comprador' si eres comprador")
 user = input()
@@ -35,4 +28,5 @@ if user == "comprador":
             print("Compra cancelada. :[")
 
 #Ya, falta el admin, recomiendo que le pongas contraseña ya que ps no queremos que cualquiera sea admin, ¿no? xd
->>>>>>> d1f80d3 (actualizacion del proyectito chido)
+
+# Administrador
