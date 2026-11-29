@@ -30,3 +30,4 @@ if user == "comprador":
 #Ya, falta el admin, recomiendo que le pongas contraseña ya que ps no queremos que cualquiera sea admin, ¿no? xd
 
 # Administrador
+
