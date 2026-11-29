@@ -8,7 +8,12 @@ peliculas_precio = {
 }
 
 peliculas_cantidad={
-    
+    "El arqui Juve3D vs el boiler": 9,
+    "La maravillosa vida de aimep3 volumen 1 la saga de recetas": 1,
+    "La maravillosa vida de aimep3 volumen 2 la saga del kbezuko": 1,
+    "La vida de Chris Chan director's cut": 9,
+    "Lupita tiktok y sus 30 pesos": 5,
+    "USB mágico": 9
 }
 contraseña = 001122
 
