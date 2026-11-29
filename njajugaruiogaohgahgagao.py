@@ -29,7 +29,7 @@ if user == "comprador":
         else:
             print("Compra cancelada. :[")
     else: 
-        print("No tenemos esa pelicula, ni modo")
+        print("No tenemos esa pelicula, nimodo.")
 #Ya, falta el admin, recomiendo que le pongas contraseña ya que ps no queremos que cualquiera sea admin, ¿no? xd
 
 # Administrador
