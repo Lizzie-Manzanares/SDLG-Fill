@@ -6,3 +6,9 @@ peliculasxdd = {
     "Lupita tiktok y sus 30 pesos": 50,
     "USB mágico": 90000000
 }
+# Faltan botones para elegir si eres comprador y admin
+# Comprador
+
+# Administrador
+
+#git commit -m "refactor: Agregue unos pequeños comentarios del orden y cambie el nombre del archivo principal a "
