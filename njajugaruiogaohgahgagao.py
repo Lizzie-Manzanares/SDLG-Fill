@@ -11,4 +11,3 @@ peliculasxdd = {
 
 # Administrador
 
-#git commit -m "refactor: Agregue unos pequeños comentarios del orden y cambie el nombre del archivo principal a "
