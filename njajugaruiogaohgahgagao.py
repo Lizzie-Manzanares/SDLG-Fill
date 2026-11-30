@@ -108,11 +108,23 @@ while user == "admin":
                 peliculas_precio.pop(input_peli)
             else:
                 print("La pelicula que pusiste no esta guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
-        elif respuesta == "5":
+        elif respuesta == "0":
             print()
 
     elif respuesta=="3":
-        print()
-
+        print("Estas son las peliculas:")
+        for i in peliculas_cantidad:
+            print(i)
+        print("¿Cual es la pelicula la cual le quieres cambiar el precio?")
+        input_peli= input()
+        if input_peli in peliculas_cantidad:
+            print("¿Cual es el nuevo precio?")
+            precio=int(input())
+            if precio>0:
+                peliculas_precio[input_peli] = precio
+            else:
+                print("El numero que ingresaste no es aceptable. Intenta con otro numero mayor a 0")
+        else:
+            print("La pelicula que pusiste no esta guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
 
 
