@@ -98,8 +98,16 @@ while user == "admin":
                 print("La pelicula que pusiste no esta guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
 
         elif respuesta == "4":
-            print()
-
+            print("Estas son las peliculas:")
+            for i in peliculas_cantidad:
+                print(i)
+            print("¿Cual es la pelicula que quieres eliminar?")
+            input_peli= input()
+            if input_peli in peliculas_cantidad:
+                peliculas_cantidad.pop(input_peli)
+                peliculas_precio.pop(input_peli)
+            else:
+                print("La pelicula que pusiste no esta guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
         elif respuesta == "5":
             print()
 
