@@ -144,8 +144,8 @@ while True:
                     elif respuesta=="3":
                         while True:
                             print("Estas son las peliculas:")
-                            for i in peliculas_cantidad:
-                                print(i)
+                            for i,j in peliculas_precio.items():
+                                print(i,":   $",j)
                             print("¿Cual es la pelicula la cual le quieres cambiar el precio? Cancelar con 0")
                             input_peli= input()
                             if input_peli=="0":
