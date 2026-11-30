@@ -76,8 +76,8 @@ while True:
                             if respuesta == "1":
                                 while True:
                                     print("Estas son las peliculas:")
-                                    for i in peliculas_cantidad:
-                                        print(i)
+                                    for i,j in peliculas_cantidad.items():
+                                        print(i,": ",j)
                                     print("¿Cual es la pelicula que quieres modificar? Cancelar con '0'")
                                     input_peli= input()
                                     if input_peli=="0":
@@ -92,8 +92,8 @@ while True:
                             elif respuesta == "2":
                                 while True:
                                     print("Estas son las peliculas:")
-                                    for i in peliculas_cantidad:
-                                        print(i)
+                                    for i, j in peliculas_cantidad:
+                                        print(i,": ",j)
                                     print("¿Cual es la pelicula que quieres modificar? Cancelar con '0'")
                                     input_peli= input()
                                     if input_peli==0:
@@ -111,8 +111,8 @@ while True:
                             elif respuesta == "3":
                                 while True:
                                     print("Estas son las peliculas:")
-                                    for i in peliculas_cantidad:
-                                        print(i)
+                                    for i, j in peliculas_cantidad:
+                                        print(i,": ",j)
                                     print("¿Cual es la pelicula que quieres modificar? Cancelar con '0'")
                                     input_peli= input()
                                     if input_peli==0:
@@ -131,7 +131,7 @@ while True:
                                         print(i)
                                     print("¿Cual es la pelicula que quieres eliminar? Cancelar con '0'")
                                     input_peli= input()
-                                    if input_peli==0:
+                                    if input_peli=="0":
                                         break
                                     if input_peli in peliculas_cantidad:
                                         peliculas_cantidad.pop(input_peli)
