@@ -15,7 +15,7 @@ peliculas_cantidad={
     "Lupita tiktok y sus 30 pesos": 5,
     "USB mágico": 9
 }
-contraseña = 001122
+contraseña = "001122"
 
 # Comprador
 
@@ -46,31 +46,41 @@ while user == "admin":
     print("Bienvenido a SDLG Films, ¿Esta interesado en modificar su repertorio de peliculas?\n\n ([1] Dar de alta nuevos articulos)\n ([2] Cambiar la cantidad de un articulo existente)\n ([3] Cambiar el precio de un articulo)")
     respuesta = input()
 
-    if respuesta== 1:
+    if respuesta== "1":
         print("¿Cual es el nombre del nuevo articulo?")
         input_peli = input()
-        peliculas_cantidad[input_peli] = 1
+        peliculas_cantidad[input_peli] = "1"
 
-    elif respuesta==2:
+    elif respuesta=="2":
         print("¿Que quieres hacer?\n\n ([1] Poner la cantidad de articulos existentes en la tienda)\n ([2] Restarle la cantidad)\n ([3] Sumar cantidad)\n ([4] Quitar un producto)\n ([0] ← Regresar)")
         respuesta= input()
 
-        if respuesta == 1:
+        if respuesta == "1":
+            print("Estas son las peliculas:")
+            for i in peliculas_cantidad:
+                print(i)
+            print("¿Cual es la pelicula que quieres modificar?")
+            input_peli= input()
+            if input_peli in peliculas_cantidad:
+                print("¿Cual es la cantidad que tienes en la tienda")
+                cantidad_producto = input()
+                peliculas_cantidad[input_peli] = cantidad_producto
+            else:
+                print("La pelicula que pusiste no esta guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
+
+        elif respuesta == "2":
             print()
 
-        elif respuesta == 2:
+        elif respuesta == "3":
             print()
 
-        elif respuesta == 3:
+        elif respuesta == "4":
             print()
 
-        elif respuesta == 4:
+        elif respuesta == "5":
             print()
 
-        elif respuesta == 5:
-            print()
-
-    elif respuesta==3:
+    elif respuesta=="3":
         print()
 
 
