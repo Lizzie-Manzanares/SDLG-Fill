@@ -64,6 +64,9 @@ while True:
                             if input_peli == "0":
                                 break
                             peliculas_cantidad[input_peli] = "1"
+                            print("¿Cuato dinero cuesta este articulo?")
+                            precio=int(input())
+                            peliculas_precio[input_peli]=precio
 
                     elif respuesta=="2":
                         while True:
