@@ -45,8 +45,11 @@ if user == "comprador":
 while user == "admin":
     print("Bienvenido a SDLG Films, ¿Esta interesado en modificar su repertorio de peliculas?\n\n ([1] Dar de alta nuevos articulos)\n ([2] Cambiar la cantidad de un articulo existente)\n ([3] Cambiar el precio de un articulo)")
     respuesta = input()
+
     if respuesta== 1:
-        print()
+        print("¿Cual es el nombre del nuevo articulo?")
+        input_peli = input()
+        peliculas_cantidad[input_peli] = 1
 
     elif respuesta==2:
         print("¿Que quieres hacer?\n\n ([1] Poner la cantidad de articulos existentes en la tienda)\n ([2] Restarle la cantidad)\n ([3] Sumar cantidad)\n ([4] Quitar un producto)\n ([0] ← Regresar)")
