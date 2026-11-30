@@ -92,7 +92,7 @@ while True:
                             elif respuesta == "2":
                                 while True:
                                     print("Estas son las peliculas:")
-                                    for i,j in peliculas_cantidad:
+                                    for i,j in peliculas_cantidad.items():
                                         print(i,": ",j)
                                     print("¿Cual es la pelicula que quieres modificar? Cancelar con '0'")
                                     input_peli= input()
@@ -111,7 +111,7 @@ while True:
                             elif respuesta == "3":
                                 while True:
                                     print("Estas son las peliculas:")
-                                    for i,j in peliculas_cantidad:
+                                    for i,j in peliculas_cantidad.items():
                                         print(i,": ",j)
                                     print("¿Cual es la pelicula que quieres modificar? Cancelar con '0'")
                                     input_peli= input()
