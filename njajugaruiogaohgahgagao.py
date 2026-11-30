@@ -43,6 +43,16 @@ if user == "comprador":
 
 # Administrador
 while user == "admin":
-    print("Bienvenido a SDLG Films, ¿Esta interesado en modificar su repertorio de peliculas?\n\n ([1] Dar de alta nuevos articulos)\n ([2])")
+    print("Bienvenido a SDLG Films, ¿Esta interesado en modificar su repertorio de peliculas?\n\n ([1] Dar de alta nuevos articulos)\n ([2] Cambiar la cantidad de un articulo existente)\n ([3] Cambiar el precio de un articulo)")
+    respuesta = input()
+    if respuesta== 1:
+        print()
+
+    elif respuesta==2:
+        print()
+
+    elif respuesta==3:
+        print()
+
 
 
