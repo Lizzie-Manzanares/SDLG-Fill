@@ -96,7 +96,7 @@ while True:
                                         print(i,": ",j)
                                     print("¿Cual es la pelicula que quieres modificar? Cancelar con '0'")
                                     input_peli= input()
-                                    if input_peli==0:
+                                    if input_peli=="0":
                                         break
                                     if input_peli in peliculas_cantidad:
                                         print("¿Cuanto es la cantidad que quieres restar de la cantidad original?")
@@ -115,7 +115,7 @@ while True:
                                         print(i,": ",j)
                                     print("¿Cual es la pelicula que quieres modificar? Cancelar con '0'")
                                     input_peli= input()
-                                    if input_peli==0:
+                                    if input_peli=="0":
                                         break
                                     if input_peli in peliculas_cantidad:
                                         print("¿Cuanto es la cantidad que quieres sumar de la cantidad original?")
@@ -148,7 +148,7 @@ while True:
                                 print(i)
                             print("¿Cual es la pelicula la cual le quieres cambiar el precio? Cancelar con 0")
                             input_peli= input()
-                            if input_peli==0:
+                            if input_peli=="0":
                                 break
                             if input_peli in peliculas_cantidad:
                                 print("¿Cual es el nuevo precio?")
