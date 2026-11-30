@@ -49,7 +49,23 @@ while user == "admin":
         print()
 
     elif respuesta==2:
-        print()
+        print("¿Que quieres hacer?\n\n ([1] Poner la cantidad de articulos existentes en la tienda)\n ([2] Restarle la cantidad)\n ([3] Sumar cantidad)\n ([4] Quitar un producto)\n ([0] ← Regresar)")
+        respuesta= input()
+
+        if respuesta == 1:
+            print()
+
+        elif respuesta == 2:
+            print()
+
+        elif respuesta == 3:
+            print()
+
+        elif respuesta == 4:
+            print()
+
+        elif respuesta == 5:
+            print()
 
     elif respuesta==3:
         print()
