@@ -16,7 +16,7 @@ peliculas_cantidad={
     "USB mágico": 9
 }
 contraseña = "001122"
-user="Pollito Pio"
+usuario="Pollito Pio"
 
 # Comprador
 
@@ -49,7 +49,7 @@ while user == "admin":
     user_input=input()
     print("Ingrese contraseña")
     contraseña_input=input()
-    if user_input == user and contraseña_input==contraseña:
+    if user_input == usuario and contraseña_input==contraseña:
         print("Bienvenido a SDLG Films, ¿Esta interesado en modificar su repertorio de peliculas?\n\n ([1] Dar de alta nuevos articulos)\n ([2] Cambiar la cantidad de un articulo existente)\n ([3] Cambiar el precio de un articulo)")
         respuesta = input()
 
