@@ -85,7 +85,17 @@ while user == "admin":
                 print("La pelicula que pusiste no esta guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
 
         elif respuesta == "3":
-            print()
+            print("Estas son las peliculas:")
+            for i in peliculas_cantidad:
+                print(i)
+            print("¿Cual es la pelicula que quieres modificar?")
+            input_peli= input()
+            if input_peli in peliculas_cantidad:
+                print("¿Cuanto es la cantidad que quieres sumar de la cantidad original?")
+                cantidad_producto = int(input())
+                peliculas_cantidad[input_peli] += cantidad_producto
+            else:
+                print("La pelicula que pusiste no esta guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
 
         elif respuesta == "4":
             print()
