@@ -15,6 +15,9 @@ peliculas_cantidad={
     "Lupita tiktok y sus 30 pesos": 5,
     "USB mágico": 9
 }
+
+carrito = {}
+
 contraseña = "001122"
 usuario="Pollito Pio"
 
@@ -25,22 +28,49 @@ while True:
     user = input()
 
     if user == "comprador":
-        print("Bienvenido a SDLG Films, ¿qué pelí quiere comprar, distinguido caballero?")
-        for i in peliculas_precio:
-            print(i)
-        print("Escriba el nombre de la película que quiera comprar, con mayúsculas y todo.")
-        input_peli = input()
-        if input_peli in peliculas_precio:
-            print("Este es el precio de su película")
-            print(peliculas_precio[input_peli])
-            print("¿Desea comprar esta obra audiovisual? Escriba Y para sí o N para no.")
-            confirmacion = input()
-            if confirmacion == "Y":
-                print("Compra realizada con éxito.")
-            else:
-                print("Compra cancelada. :[")
-        else: 
-            print("No tenemos esa pelicula, nimodo.")
+        while True:
+            print("Bienvenido a SDLG Films, ¿qué pelí quiere comprar, distinguido caballero?")
+            for i in peliculas_precio:
+                print(i)
+            print("Escriba el nombre de la película que quiera comprar, con mayúsculas y todo.")
+            print("O escriba '0' para salir de la tiendita :[")
+            input_peli = input()
+            if input_peli == "0":
+                print("Oh... Ok :(")
+                break
+            if input_peli in peliculas_precio:
+                print("Este es el precio de su película")
+                print(peliculas_precio[input_peli])
+                print("¿Desea comprar esta obra audiovisual? Escriba Y para sí o N para no.")
+                confirmacion = input()
+                if confirmacion == "Y":
+                    print("¿Cuantas copias de este producto calidad-precio desea comprar, caballero?")
+                    cantidad = int(input())
+                    if cantidad <= peliculas_cantidad[input_peli]:
+                        carrito[input_peli] = carrito.get(input_peli, 0) + cantidad
+                        print("Se han añadido al carrito.")
+                        print("¿Desea realizar otra compra? Escriba Y para sí o N para no.")
+                        confirmacion2 = input()
+                        if confirmacion2 == "Y":
+                            continue
+                        peliculas_cantidad[input_peli] -= cantidad
+                        if confirmacion2 == "N":
+                            print("Gracias por su confianza, distinguido caballero. :]")
+                            print("Este es el precio total de su compra:", sum(peliculas_precio[peli] * cantidad for peli, cantidad in carrito.items()))
+                            print("¿Desea confirmar la compra de esta obra audiovisual? Escriba Y para sí o N para no.")
+                            confirmacion3 = input()
+                            if confirmacion3 == "Y":
+                                print("Gracias por su compra, distinguido caballero. :]")
+                                break
+                            else:
+                                print("Compra cancelada. :[")
+                                continue
+                    else:
+                        print("No hay suficientes copias disponibles, nimodo, pasas que cosan.")
+                else:
+                    print("Compra cancelada. :[")
+            else: 
+                print("No tenemos esa pelicula, nimodo.")
 
     # Administrador
     elif user == "admin":
