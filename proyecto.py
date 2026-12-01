@@ -23,9 +23,9 @@ usuario="Pollito Pio"
 
 def calcular_subtotal_compra(kilometros):
     if kilometros > 500: 
-        kilometros = 0
+        resultado_distancia = kilometros * 0
     elif distancia < 500:
-        resultado_distancia = kilometros * 5
+        resultado_distancia = kilometros * 10
     return ( sum(peliculas_precio[pelicula] * cantidad for pelicula, cantidad in carrito.items()) * 0.16) + sum(peliculas_precio[pelicula] * cantidad for pelicula, cantidad in carrito.items()) + resultado_distancia
 
 # Comprador
@@ -60,6 +60,7 @@ while True:
                         print("¿Desea realizar otra compra? Escriba <Y> para sí o <N> para no.")
                         confirmacion_compra_2 = input()
                         if confirmacion_compra_2 == "Y":
+                            peliculas_cantidad[opcion_pelicula] -= cantidad
                             continue
                         peliculas_cantidad[opcion_pelicula] -= cantidad
                         if confirmacion_compra_2 == "N":
@@ -69,18 +70,26 @@ while True:
                             confirmacion_compra_3 = input()
                             if confirmacion_compra_3 == "Y":
                                 print("\nGracias por su compra, distinguido caballero. :]")
+                                print("\n¿De cuánto es su distancia? Coloquelo en kilometros.")
+                                distancia = int(input())
+                                resultado = calcular_subtotal_compra(distancia)
                                 print("\n¿Desea utilizar algún código de descuento? Escriba <Y> para sí o <N> para no.")
                                 opcion_codigo = input()
                                 if opcion_codigo == "Y":
+                                   ## print("\n¿De cuánto es su distancia? Coloquelo en kilometros.")
+                                    ##distancia = int(input())
+                                    ##resultado = calcular_subtotal_compra(distancia)
+                                                                    
                                     print("Ingrese el código de descuento:")
                                     codigo_descuento = input() 
-                                    print("\n¿De cuánto es su distancia? Coloquelo en kilometros.")
-                                    distancia = int(input())
-                                    resultado = calcular_subtotal_compra(distancia)
-                                    total_descuento = resultado - (resultado * 0.10)
+                                    if codigo_descuento == "GRASA":
+                                        total_descuento = resultado - (resultado * 0.10)
+                                    else:
+                                        total_descuento = resultado
+                                
                                     print("\nResumen de compra:")
-                                    for i in carrito:
-                                        print(i, cantidad)
+                                    for i, p in carrito.items():
+                                        print(i, p)
                                     print("IVA: 16%")
                                     print("Su subtotal es de", total_descuento)
                                        
@@ -89,8 +98,8 @@ while True:
                                     print("\n¿De cuánto es su distancia? Coloquelo en kilometros.")
                                     distancia = int(input())
                                     resultado = calcular_subtotal_compra(distancia)
-                                    for i in carrito:
-                                        print(i, cantidad)
+                                    for i, p in carrito.items():
+                                        print(i,p)
                                     print("IVA: 16%")
                                     print("Su subtotal es de", resultado,"\n")
                                  
@@ -110,7 +119,7 @@ while True:
         while True:
             if user == 0:
                 break
-            print("Ingrese usuario:")
+            print("Ingrese usuario: Pon <0> para cancelar")
             user_admin = input()
             print("Ingrese contraseña:")
             contraseña_admin = input()
