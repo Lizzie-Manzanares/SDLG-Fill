@@ -1,18 +1,18 @@
 peliculas_precio = {
     "El arqui Juve3D vs el boiler": 900,
-    "La maravillosa vida de aimep3 volumen 1 la saga de recetas": 100000000000,
-    "La maravillosa vida de aimep3 volumen 2 la saga del kbezuko": 10000000,
-    "La vida de Chris Chan director's cut": 9000000,
-    "Lupita tiktok y sus 30 pesos": 50,
+    "La maravillosa vida de aimep3. Volumen 1: la saga de recetas": 100000000000,
+    "La maravillosa vida de aimep3. Volumen 2: la saga del kbezuko": 10000000,
+    "La vida de Chris-Chan director's cut": 9000000,
+    "Lupita TikTok y sus 30 pesos: El origen": 50,
     "USB mágico": 90000000
 }
 
 peliculas_cantidad={
     "El arqui Juve3D vs el boiler": 9,
-    "La maravillosa vida de aimep3 volumen 1 la saga de recetas": 1,
-    "La maravillosa vida de aimep3 volumen 2 la saga del kbezuko": 1,
-    "La vida de Chris Chan director's cut": 9,
-    "Lupita tiktok y sus 30 pesos": 5,
+    "La maravillosa vida de aimep3. Volumen 1: la saga de recetas": 1,
+    "La maravillosa vida de aimep3. Volumen 2: la saga del kbezuko": 1,
+    "La vida de Chris-Chan director's cut": 9,
+    "Lupita TikTok y sus 30 pesos: El origen": 5,
     "USB mágico": 9
 }
 
@@ -20,6 +20,13 @@ carrito = {}
 
 contraseña = "001122"
 usuario="Pollito Pio"
+
+def calcular_subtotal_compra(kilometros):
+    if kilometros > 500: 
+        kilometros = 0
+    elif distancia < 500:
+        resultado_distancia = kilometros * 5
+    return ( sum(peliculas_precio[pelicula] * cantidad for pelicula, cantidad in carrito.items()) * 0.16) + sum(peliculas_precio[pelicula] * cantidad for pelicula, cantidad in carrito.items()) + resultado_distancia
 
 # Comprador
 while True:
@@ -29,175 +36,201 @@ while True:
 
     if user == "comprador":
         while True:
-            print("Bienvenido a SDLG Films, ¿qué pelí quiere comprar, distinguido caballero?")
+            print("\nBienvenido a SDLG Films.\n" "\n¿Qué película desea comprar, distinguido caballero?")
+            print("\nEste es nuestro catálogo:")
             for i in peliculas_precio:
-                print(i)
-            print("Escriba el nombre de la película que quiera comprar, con mayúsculas y todo.")
-            print("O escriba '0' para salir de la tiendita :[")
-            input_peli = input()
-            if input_peli == "0":
+                print("•",i)
+            print("\nEscriba el nombre de la película que desee comprar, con mayúsculas.")
+            print("O escriba <0> para salir de la tienda :[")
+            opcion_pelicula = input()
+            if opcion_pelicula == "0":
                 print("Oh... Ok :(")
                 break
-            if input_peli in peliculas_precio:
-                print("Este es el precio de su película")
-                print(peliculas_precio[input_peli])
-                print("¿Desea comprar esta obra audiovisual? Escriba Y para sí o N para no.")
-                confirmacion = input()
-                if confirmacion == "Y":
-                    print("¿Cuantas copias de este producto calidad-precio desea comprar, caballero?")
+            if opcion_pelicula in peliculas_precio:
+                print("Este es el precio de su película:")
+                print(peliculas_precio[opcion_pelicula])
+                print("\n¿Desea comprar está obra audiovisual? Escriba <Y> para sí o <N> para no.")
+                confirmacion_compra = input()
+                if confirmacion_compra == "Y":
+                    print("\n¿Cuántas copias de este producto calidad-precio desea comprar, caballero?")
                     cantidad = int(input())
-                    if cantidad <= peliculas_cantidad[input_peli]:
-                        carrito[input_peli] = carrito.get(input_peli, 0) + cantidad
+                    if cantidad <= peliculas_cantidad[opcion_pelicula]:
+                        carrito[opcion_pelicula] = carrito.get(opcion_pelicula, 0) + cantidad
                         print("Se han añadido al carrito.")
-                        print("¿Desea realizar otra compra? Escriba Y para sí o N para no.")
-                        confirmacion2 = input()
-                        if confirmacion2 == "Y":
+                        print("¿Desea realizar otra compra? Escriba <Y> para sí o <N> para no.")
+                        confirmacion_compra_2 = input()
+                        if confirmacion_compra_2 == "Y":
                             continue
-                        peliculas_cantidad[input_peli] -= cantidad
-                        if confirmacion2 == "N":
-                            print("Gracias por su confianza, distinguido caballero. :]")
-                            print("Este es el precio total de su compra:", sum(peliculas_precio[peli] * cantidad for peli, cantidad in carrito.items()))
-                            print("¿Desea confirmar la compra de esta obra audiovisual? Escriba Y para sí o N para no.")
-                            confirmacion3 = input()
-                            if confirmacion3 == "Y":
-                                print("Gracias por su compra, distinguido caballero. :]")
-                                break
+                        peliculas_cantidad[opcion_pelicula] -= cantidad
+                        if confirmacion_compra_2 == "N":
+                            print("\nGracias por su confianza, distinguido caballero. :]")
+                            print("\nEste es el total de su compra:", sum(peliculas_precio[pelicula] * cantidad for pelicula, cantidad in carrito.items()))
+                            print("\n¿Desea confirmar la compra de está estimada obra audiovisual? Escriba <Y> para sí o <N> para no.")
+                            confirmacion_compra_3 = input()
+                            if confirmacion_compra_3 == "Y":
+                                print("\nGracias por su compra, distinguido caballero. :]")
+                                print("\n¿Desea utilizar algún código de descuento? Escriba <Y> para sí o <N> para no.")
+                                opcion_codigo = input()
+                                if opcion_codigo == "Y":
+                                    print("Ingrese el código de descuento:")
+                                    codigo_descuento = input() 
+                                    print("\n¿De cuánto es su distancia? Coloquelo en kilometros.")
+                                    distancia = int(input())
+                                    resultado = calcular_subtotal_compra(distancia)
+                                    total_descuento = resultado - (resultado * 0.10)
+                                    print("\nResumen de compra:")
+                                    for i in carrito:
+                                        print(i, cantidad)
+                                    print("IVA: 16%")
+                                    print("Su subtotal es de", total_descuento)
+                                       
+
+                                elif opcion_codigo == "N":
+                                    print("\n¿De cuánto es su distancia? Coloquelo en kilometros.")
+                                    distancia = int(input())
+                                    resultado = calcular_subtotal_compra(distancia)
+                                    for i in carrito:
+                                        print(i, cantidad)
+                                    print("IVA: 16%")
+                                    print("Su subtotal es de", resultado,"\n")
+                                 
                             else:
                                 print("Compra cancelada. :[")
                                 continue
                     else:
-                        print("No hay suficientes copias disponibles, nimodo, pasas que cosan.")
+                        print("No hay suficientes copias disponibles.")
                 else:
-                    print("Compra cancelada. :[")
+                    print("Compra cancelada.")
             else: 
-                print("No tenemos esa pelicula, nimodo.")
+                print("No tenemos esa película disponible.")
+
 
     # Administrador
     elif user == "admin":
         while True:
-            if user==0:
+            if user == 0:
                 break
-            print("Ingrese usuario")
-            user_input=input()
-            print("Ingrese contraseña")
-            contraseña_input=input()
+            print("Ingrese usuario:")
+            user_admin = input()
+            print("Ingrese contraseña:")
+            contraseña_admin = input()
 
-            if user_input == usuario and contraseña_input==contraseña:
+            if user_admin == usuario and contraseña_admin == contraseña:
                 while True:
-                    print("Bienvenido a SDLG Films, ¿Esta interesado en modificar su repertorio de peliculas?\n\n ([1] Dar de alta nuevos articulos)\n ([2] Cambiar la cantidad de un articulo existente)\n ([3] Cambiar el precio de un articulo)\n ([0] ← Cerrar sesion)")
+                    print("Bienvenido a SDLG Films.\n¿Está interesado en modificar su repertorio de películas?\n\n ([1] Dar de alta nuevos artículos)\n ([2] Cambiar la cantidad de un artículo existente)\n ([3] Cambiar el precio de un artículo)\n ([0] ← Cerrar sesión)")
                     respuesta = input()
 
-                    if respuesta== "1":
+                    if respuesta == "1":
                         while True:
-                            print("¿Cual es el nombre del nuevo articulo? Cancelar con '0'")
-                            input_peli = input()
-                            if input_peli == "0":
+                            print("¿Cuál es el nombre del nuevo artículo? Cancelar con '0'")
+                            nuevo_articulo = input()
+                            if nuevo_articulo == "0":
                                 break
-                            peliculas_cantidad[input_peli] = "1"
-                            print("¿Cuato dinero cuesta este articulo?")
-                            precio=int(input())
-                            peliculas_precio[input_peli]=precio
+                            peliculas_cantidad[nuevo_articulo] = "1"
+                            print("¿Cuánto costará este artículo?")
+                            precio = int(input())
+                            peliculas_precio[nuevo_articulo] = precio
 
-                    elif respuesta=="2":
+                    elif respuesta == "2":
                         while True:
-                            print("¿Que quieres hacer?\n\n ([1] Poner la cantidad de articulos existentes de una pelicula directamente)\n ([2] Restarle al total)\n ([3] Sumarle al total)\n ([4] Quitar un producto)\n ([0] ← Regresar)")
-                            respuesta= input()
+                            print("¿Qué quieres hacer?\n\n ([1] Poner la cantidad de artículos existentes de una pelicula directamente)\n ([2] Restarle al total)\n ([3] Sumarle al total)\n ([4] Quitar un producto)\n ([0] ← Regresar)")
+                            respuesta = input()
 
                             if respuesta == "1":
                                 while True:
                                     print("Estas son las peliculas que tienes:")
                                     for i,j in peliculas_cantidad.items():
                                         print(i,": ",j)
-                                    print("¿Cual es la pelicula que quieres modificar? Cancelar con '0'")
-                                    input_peli= input()
-                                    if input_peli=="0":
+                                    print("¿Cuál es la pelicula que quieres modificar? Cancelar con <0>")
+                                    modificar_pelicula = input()
+                                    if modificar_pelicula == "0":
                                         break
-                                    if input_peli in peliculas_cantidad:
-                                        print("¿Cual es la cantidad que tienes en la tienda?")
+                                    if modificar_pelicula in peliculas_cantidad:
+                                        print("¿Cuál es la cantidad que tienes en la tienda?")
                                         cantidad_producto = int(input())
-                                        peliculas_cantidad[input_peli] = cantidad_producto
+                                        peliculas_cantidad[modificar_pelicula] = cantidad_producto
                                     else:
-                                        print("La pelicula que pusiste no esta guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
+                                        print("La película que escribiste no está guardada. Tienes que iniciar esa película antes de modificarla. En caso contrario vuelva a intentarlo.")
 
                             elif respuesta == "2":
                                 while True:
-                                    print("Estas son las peliculas:")
+                                    print("Estás son las películas:")
                                     for i,j in peliculas_cantidad.items():
                                         print(i,": ",j)
-                                    print("¿Cual es la pelicula que quieres modificar? Cancelar con '0'")
-                                    input_peli= input()
-                                    if input_peli=="0":
+                                    print("¿Cuál es la película que quieres modificar? Cancelar con '0'")
+                                    modificar_pelicula = input()
+                                    if modificar_pelicula == "0":
                                         break
-                                    if input_peli in peliculas_cantidad:
-                                        print("¿Cuanto es la cantidad que quieres restar de la cantidad original?")
+                                    if modificar_pelicula in peliculas_cantidad:
+                                        print("¿De cuánto es la cantidad que quieres restar a la cantidad original?")
                                         cantidad_producto = int(input())
-                                        if cantidad_producto <= peliculas_cantidad[input_peli]:
-                                            peliculas_cantidad[input_peli] -= cantidad_producto
+                                        if cantidad_producto <= peliculas_cantidad[modificar_pelicula]:
+                                            peliculas_cantidad[modificar_pelicula] -= cantidad_producto
                                         else:
                                             print("Error: No hay suficientes películas en inventario. Vuelve a intentar")
                                     else:
-                                        print("La pelicula que pusiste no esta guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
+                                        print("La película que escribiste no está guardada. Tienes que iniciar esa película antes de modificarla. En caso contrario vuelva a intentar.")
 
                             elif respuesta == "3":
                                 while True:
-                                    print("Estas son las peliculas:")
+                                    print("Estás son las películas:")
                                     for i,j in peliculas_cantidad.items():
                                         print(i,": ",j)
-                                    print("¿Cual es la pelicula que quieres modificar? Cancelar con '0'")
-                                    input_peli= input()
-                                    if input_peli=="0":
+                                    print("¿Cuál es la película que quieres modificar? Cancelar con '0'")
+                                    modificar_pelicula = input()
+                                    if modificar_pelicula == "0":
                                         break
-                                    if input_peli in peliculas_cantidad:
-                                        print("¿Cuanto es la cantidad que quieres sumar de la cantidad original?")
+                                    if modificar_pelicula in peliculas_cantidad:
+                                        print("¿De cuánto es la cantidad que le deseas sumar a la cantidad original?")
                                         cantidad_producto = int(input())
-                                        peliculas_cantidad[input_peli] += cantidad_producto
+                                        peliculas_cantidad[modificar_pelicula] += cantidad_producto
                                     else:
-                                        print("La pelicula que pusiste no esta guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
+                                        print("La película que pusiste no está guardada. Tienes que iniciar esa película antes de modificarla. En caso contrario vuelva a intentar.")
 
                             elif respuesta == "4":
                                 while True:
-                                    print("Estas son las peliculas:")
+                                    print("Estás son las películas:")
                                     for i in peliculas_cantidad:
                                         print(i)
-                                    print("¿Cual es la pelicula que quieres eliminar? Cancelar con '0'")
-                                    input_peli= input()
-                                    if input_peli=="0":
+                                    print("¿Cuál es la película que deseas eliminar? Cancelar con <0>")
+                                    eliminar_pelicula = input()
+                                    if eliminar_pelicula == "0":
                                         break
-                                    if input_peli in peliculas_cantidad:
-                                        peliculas_cantidad.pop(input_peli)
-                                        peliculas_precio.pop(input_peli)
+                                    if eliminar_pelicula in peliculas_cantidad:
+                                        peliculas_cantidad.pop(eliminar_pelicula)
+                                        peliculas_precio.pop(eliminar_pelicula)
                                     else:
-                                        print("La pelicula que pusiste no esta guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
+                                        print("La película que pusiste no está guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
                             elif respuesta == "0":
                                 break
 
-                    elif respuesta=="3":
+                    elif respuesta == "3":
                         while True:
-                            print("Estas son las peliculas:")
+                            print("Estás son las películas:")
                             for i,j in peliculas_precio.items():
                                 print(i,":   $",j)
-                            print("¿Cual es la pelicula la cual le quieres cambiar el precio? Cancelar con 0")
-                            input_peli= input()
-                            if input_peli=="0":
+                            print("¿Cuál es la película a la cual le deseas cambiar el precio? Cancelar con <0>")
+                            modificar_pelicula = input()
+                            if modificar_pelicula == "0":
                                 break
-                            if input_peli in peliculas_cantidad:
+                            if modificar_pelicula in peliculas_cantidad:
                                 print("¿Cual es el nuevo precio?")
-                                precio=int(input())
-                                if precio>0:
-                                    peliculas_precio[input_peli] = precio
+                                precio = int(input())
+                                if precio > 0:
+                                    peliculas_precio[modificar_pelicula] = precio
                                 else:
-                                    print("El numero que ingresaste no es aceptable. Intenta con otro numero mayor a 0")
+                                    print("El número que ingresaste no es aceptable. Intenta con otro numero mayor a 0")
                             else:
-                                print("La pelicula que pusiste no esta guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
+                                print("La película que pusiste no esta guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
 
-                    elif respuesta=="0":
-                        user=0
+                    elif respuesta == "0":
+                        user = 0
                         break
 
                     else:
-                        print("Error: El numero que ingresaste no es valido. Intenta con otro numero")
+                        print("Error: El número que ingresaste no es válido. Intenta con otro número.")
             else:
-                print("El usuario y/o contraseña esta mal. Vuelva a intentar")
+                print("El usuario y/o contraseña está mal. Vuelva a intentar.")
     else: 
-        print("Error: El tipo de usuario que ingresaste no es valido. Vuelve a intentar")
+        print("Error: El tipo de usuario que ingresaste no es válido. Vuelve a intentar.")
 
