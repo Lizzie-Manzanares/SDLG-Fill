@@ -70,14 +70,17 @@ while True:
                             if confirmacion_compra_3 == "Y":
                                 print("\nGracias por su compra, distinguido caballero. :]")
                                 print("\n¿Desea utilizar algún código de descuento? Escriba <Y> para sí o <N> para no.")
-                                opcion_codigo = input()
+                                opcion_codigo = input()    
                                 if opcion_codigo == "Y":
-                                    print("Ingrese el código de descuento:")
-                                    codigo_descuento = input() 
                                     print("\n¿De cuánto es su distancia? Coloquelo en kilometros.")
                                     distancia = int(input())
                                     resultado = calcular_subtotal_compra(distancia)
-                                    total_descuento = resultado - (resultado * 0.10)
+                                    print("Ingrese el código de descuento:")
+                                    codigo_descuento = input() 
+                                    if codigo_descuento = "GRASA":
+                                        total_descuento = resultado - (resultado * 0.10)
+                                    else:
+                                        total_descuento = resultado
                                     print("\nResumen de compra:")
                                     for i in carrito:
                                         print(i, cantidad)
