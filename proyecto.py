@@ -20,92 +20,231 @@ carrito = {}
 
 contraseña = "001122"
 usuario="Pollito Pio"
-
-def calcular_subtotal_compra(kilometros):
+codigo_descuento="m"
+compra="k"
+def calcular_total_compra(kilometros):
     if kilometros > 500: 
-        resultado_distancia = kilometros * 0
-    elif distancia < 500:
-        resultado_distancia = kilometros * 10
-    return ( sum(peliculas_precio[pelicula] * cantidad for pelicula, cantidad in carrito.items()) * 0.16) + sum(peliculas_precio[pelicula] * cantidad for pelicula, cantidad in carrito.items()) + resultado_distancia
+        total_compra_distancia = kilometros * 0
+    elif distancia <= 500:
+        total_compra_distancia = kilometros * 10
+    return ( sum(peliculas_precio[pelicula] * cantidad for pelicula, cantidad in carrito.items()) * 0.16) + sum(peliculas_precio[pelicula] * cantidad for pelicula, cantidad in carrito.items()) + total_compra_distancia
 
+def calcular_subtotal():
+    return sum(
+        peliculas_precio[pelicula] * cantidad
+        for pelicula, cantidad in carrito.items()
+    )
+
+def calcular_iva():
+    subtotal = calcular_subtotal()
+    return subtotal * 0.16
+
+def calcular_distancia(kilometros):
+    if kilometros >= 500:
+        total_compra_distancia = kilometros * 0
+    else:
+        total_compra_distancia = kilometros * 10
+    return total_compra_distancia
+
+def calcular_precio_pelicula(pelicula):
+    precio = peliculas_precio[pelicula]
+    cantidad = carrito[pelicula]
+    return precio * cantidad
+
+def calcular_descuento(total_compra,opcion_codigo,codigo_descuento):
+    if opcion_codigo == "N" or codigo_descuento=="0":
+        return 0
+    else:
+        return total_compra * 0.10
 # Comprador
 while True:
-    print("¿Eres admin o comprador?")
-    print("Escribe 'admin' si eres admin o 'comprador' si eres comprador")
-    user = input()
+    print(r"""
+========================================================================================================================
 
+
+    ███████╗██████╗ ██╗      ██████╗ 
+    ██╔════╝██╔══██╗██║     ██╔════╝ 
+    ███████╗██║  ██║██║     ██║  ███╗
+    ╚════██║██║  ██║██║     ██║   ██║
+    ███████║██████╔╝███████╗╚██████╔╝
+    ╚══════╝╚═════╝ ╚══════╝ ╚═════╝ 
+    
+    ███████╗██╗██╗     ███╗   ███╗███████╗
+    ██╔════╝██║██║     ████╗ ████║██╔════╝
+    █████╗  ██║██║     ██╔████╔██║███████╗
+    ██╔══╝  ██║██║     ██║╚██╔╝██║╚════██║
+    ██║     ██║███████╗██║ ╚═╝ ██║███████║
+    ╚═╝     ╚═╝╚══════╝╚═╝     ╚═╝╚══════╝
+    
+        * . * . SDLG FILMS . * . *
+        ==========================
+""")
+    print("\n         ¿Eres admin o comprador?")
+    print("\n*Escribe 'admin' si eres admin o 'comprador' si eres comprador")
+    print("*------------------*")
+    user = input()
+    print("*------------------*")
+    print("\n\n========================================================================================================================")
     if user == "comprador":
         while True:
-            print("\nBienvenido a SDLG Films.\n" "\n¿Qué película desea comprar, distinguido caballero?")
-            print("\nEste es nuestro catálogo:")
-            for i in peliculas_precio:
-                print("•",i)
-            print("\nEscriba el nombre de la película que desee comprar, con mayúsculas.")
-            print("O escriba <0> para salir de la tienda :[")
+            print("\n========================================================================================================================")
+            print("\n\n         ◇ ◆ ◇ Bienvenido a SDLG Films ◇ ◆ ◇ \n\n" "\n¿Qué película desea comprar, distinguido caballero?")
+            print("\n    Este es nuestro catálogo:\n")
+            for i, j in peliculas_cantidad.items():
+                print("✦ ",i,"  ",j,"Unidades")
+            print("\n*Escriba el nombre de la película que desee comprar, con mayúsculas.")
+            print("O escriba <0> para salir de la tienda :[\n")
+            print("*------------------*")
             opcion_pelicula = input()
+            print("*------------------*")
             if opcion_pelicula == "0":
                 print("Oh... Ok :(")
+                print("\n\n========================================================================================================================")
                 break
             if opcion_pelicula in peliculas_precio:
-                print("Este es el precio de su película:")
-                print(peliculas_precio[opcion_pelicula])
+                print("\nEste es el precio de su película:")
+                print("$",peliculas_precio[opcion_pelicula])
                 print("\n¿Desea comprar está obra audiovisual? Escriba <Y> para sí o <N> para no.")
+                print("*------------------*")
                 confirmacion_compra = input()
+                print("*------------------*")
                 if confirmacion_compra == "Y":
+                    
                     print("\n¿Cuántas copias de este producto calidad-precio desea comprar, caballero?")
-                    cantidad = int(input())
+                    print("*------------------*")
+                    try:
+                        cantidad = int(input())
+                    except ValueError:
+                        print("\n\n========================================================================================================================")
+                        print("Error:  El simbolo que ingreso no es compatible.")
+                        continue
+                    print("*------------------*")
                     if cantidad <= peliculas_cantidad[opcion_pelicula]:
                         carrito[opcion_pelicula] = carrito.get(opcion_pelicula, 0) + cantidad
-                        print("Se han añadido al carrito.")
-                        print("¿Desea realizar otra compra? Escriba <Y> para sí o <N> para no.")
-                        confirmacion_compra_2 = input()
-                        if confirmacion_compra_2 == "Y":
-                            peliculas_cantidad[opcion_pelicula] -= cantidad
-                            continue
                         peliculas_cantidad[opcion_pelicula] -= cantidad
-                        if confirmacion_compra_2 == "N":
-                            print("\nGracias por su confianza, distinguido caballero. :]")
-                            print("\nEste es el total de su compra:", sum(peliculas_precio[pelicula] * cantidad for pelicula, cantidad in carrito.items()))
-                            print("\n¿Desea confirmar la compra de está estimada obra audiovisual? Escriba <Y> para sí o <N> para no.")
-                            confirmacion_compra_3 = input()
-                            if confirmacion_compra_3 == "Y":
-                                print("\nGracias por su compra, distinguido caballero. :]")
-                                print("\n¿De cuánto es su distancia? Coloquelo en kilometros.")
-                                distancia = int(input())
-                                resultado = calcular_subtotal_compra(distancia)
-                                print("\n¿Desea utilizar algún código de descuento? Escriba <Y> para sí o <N> para no.")
-                                opcion_codigo = input()    
-                                if opcion_codigo == "Y":
-                                                                    
-                                    print("Ingrese el código de descuento:")
-                                    codigo_descuento = input() 
-                                    if codigo_descuento == "GRASA":
-                                        total_descuento = resultado - (resultado * 0.10)
-                                    else:
-                                        total_descuento = resultado
-                                
-                                    print("\nResumen de compra:")
-                                    for i, p in carrito.items():
-                                        print(i, p)
-                                    print("IVA: 16%")
-                                    print("Su subtotal es de", total_descuento)
-                                       
+                        print("Se han añadido al carrito...")
+                        print("\n¿Desea realizar otra compra? Escriba <Y> para sí o <N> para no.")
+                        print("*------------------*")
+                        confirmacion_compra_2 = input()
+                        print("*------------------*")
+                        if confirmacion_compra_2 == "Y":
+                            print("\n\n========================================================================================================================")
+                            continue
+                        elif confirmacion_compra_2 == "N":
+                            print("\n\n========================================================================================================================")
+                            while compra!="1":
+                                print("\n========================================================================================================================")
+                                print("\n    + . + . Gracias por su confianza, distinguido caballero. :] . + . +")
+                                print("\nEste es el total de su compra:\n","☾ ⋆ $", sum(peliculas_precio[pelicula] * cantidad for pelicula, cantidad in carrito.items()),"⋆ ☽")
+                                print("\n¿Desea confirmar la compra de está estimada obra audiovisual? Escriba <Y> para sí o <N> para no.")
+                                print("*------------------*")
+                                confirmacion_compra_3 = input()
+                                print("*------------------*")
+                                if confirmacion_compra_3 == "Y":
+                                    
+                                    print(" *Gracias por su compra, distinguido caballero. :]")
+                                    print("\n\n¿De cuánto es su distancia? Coloquelo en kilometros.")
+                                    print("*------------------*")
+                                    try:
+                                        distancia = int(input())
+                                    except ValueError:
+                                        print("\n\n========================================================================================================================")
+                                        print("Error: El simbolo introducido no es compatible")
+                                        continue
+                                    total_compra = calcular_total_compra(distancia)
+                                    print("\n¿Desea utilizar algún código de descuento? Escriba <Y> para sí o <N> para no.")
+                                    print("*------------------*")
+                                    opcion_codigo = input() 
+                                    print("*------------------*")   
+                                    if opcion_codigo == "Y":
+                                        codigo_descuento="m"
+                                        while codigo_descuento not in ("0", "GRASA"):
 
-                                elif opcion_codigo == "N":
+                                            print("\n========================================================================================================================")
+
+                                            print("Ingrese el código de descuento: \nEn caso de querer salir presione <0>")
+                                            print("*------------------*")
+                                            codigo_descuento = input() 
+                                            print("*------------------*")
+                                            if codigo_descuento == "GRASA":
+                                                total_descuento = (total_compra - (total_compra * 0.10))
+                                            elif codigo_descuento == "0":
+                                                total_descuento = total_compra
+                                                print("Cargando...")
+                                            else:
+                                                print("\n\n========================================================================================================================")
+                                                print("Error: No es el coodigo correcto")
+                                                continue
+                                            print("\n\n========================================================================================================================")
+
+                                    elif opcion_codigo == "N":
+                                        total_descuento = total_compra
+
+                                        print("\n\n========================================================================================================================")
+                                    else:
+                                        print("Error: El simbolo que ingreso no es compatible vuelve a intentar")
+                                    print(r"""
+                                            ༺══════════════༻
+                                            Resumen de compra
+                                            ༺══════════════༻
+                                            
+                                            """)
+                                    print("\n     ── Peliculas ──\n")
                                     for i, p in carrito.items():
-                                        print(i,p)
-                                    print("IVA: 16%")
-                                    print("Su subtotal es de", resultado,"\n")
-                                 
-                            else:
-                                print("Compra cancelada. :[")
-                                continue
+                                        print(i," ", p,"Unidades    $", calcular_precio_pelicula(i))
+                                    print("\n──────────────────────────────────────")
+                                    print("\nPrecio por envio: $", calcular_distancia(distancia))
+                                    print("IVA: $", calcular_iva())
+                                    print("Descuento: $", calcular_descuento(total_compra,opcion_codigo,codigo_descuento))
+                                    print("Su subtotal es de", total_compra)
+                                    print("\n──────────────────────────────────────")
+
+                                    print("\nTotal: $", total_descuento)
+                                    print("\n\n========================================================================================================================")
+                                    compra="1"
+                                    carrito.clear()
+                                
+
+                                elif confirmacion_compra_3 == "N":
+                                    print("\n¿Quieres salir? Escriba <Y> para sí o <N> para no.")
+                                    print("*------------------*")
+                                    confirmacion_compra = input()
+                                    print("*------------------*")
+                                    if confirmacion_compra == "Y":
+                                        print("\n\n========================================================================================================================")
+                                        print("Saliendo...")
+                                        break
+                                    elif confirmacion_compra == "N":
+                                        print("\n\n========================================================================================================================")
+                                        print("Reiniciando...")
+                                        continue
+                                    else:
+                                        print("\n\n========================================================================================================================")
+                                        print("Error: Vuelva a intentar.")
+                                        continue
+
+                                else:
+                                    print("\n\n========================================================================================================================")
+                                    print("Error: Reiniciando...")
+                                    continue
+                        else:
+                            print("\n\n========================================================================================================================")
+                            print("Error: Reiniciando...")
+
                     else:
+                        print("\n\n========================================================================================================================")
                         print("No hay suficientes copias disponibles.")
+                elif confirmacion_compra == "N":
+                    print("\n\n========================================================================================================================")
+                    print("Compra cancelada...")
                 else:
-                    print("Compra cancelada.")
+                    print("\n\n========================================================================================================================")
+                    print("Error: Compra cancelada...")
+    
+
             else: 
-                print("No tenemos esa película disponible.")
+                print("\n\n========================================================================================================================")
+                print("Error: No tenemos esa película disponible.")
 
 
     # Administrador
