@@ -30,29 +30,29 @@ while True:
             elif distancia <= 500:
                 total_compra_distancia = kilometros * 10
             return ( sum(peliculas_precio[pelicula] * cantidad for pelicula, cantidad in carrito.items()) * 0.16) + sum(peliculas_precio[pelicula] * cantidad for pelicula, cantidad in carrito.items()) + total_compra_distancia
-    
+
         def calcular_subtotal():
             return sum(
                 peliculas_precio[pelicula] * cantidad
                 for pelicula, cantidad in carrito.items()
             )
-    
+
         def calcular_iva():
             subtotal = calcular_subtotal()
             return subtotal * 0.16
-    
+
         def calcular_distancia(kilometros):
             if kilometros >= 500:
                 total_compra_distancia = kilometros * 0
             else:
                 total_compra_distancia = kilometros * 10
             return total_compra_distancia
-    
+
         def calcular_precio_pelicula(pelicula):
             precio = peliculas_precio[pelicula]
             cantidad = carrito[pelicula]
             return precio * cantidad
-    
+
         def calcular_descuento(total_compra,opcion_codigo,codigo_descuento):
             if opcion_codigo == "N" or codigo_descuento=="0":
                 return 0
@@ -62,22 +62,22 @@ while True:
         while True:
             print(r"""
         ========================================================================================================================
-    
-    
+
+
             ███████╗██████╗ ██╗      ██████╗ 
             ██╔════╝██╔══██╗██║     ██╔════╝ 
             ███████╗██║  ██║██║     ██║  ███╗
             ╚════██║██║  ██║██║     ██║   ██║
             ███████║██████╔╝███████╗╚██████╔╝
             ╚══════╝╚═════╝ ╚══════╝ ╚═════╝ 
-    
+
             ███████╗██╗██╗     ███╗   ███╗███████╗
             ██╔════╝██║██║     ████╗ ████║██╔════╝
             █████╗  ██║██║     ██╔████╔██║███████╗
             ██╔══╝  ██║██║     ██║╚██╔╝██║╚════██║
             ██║     ██║███████╗██║ ╚═╝ ██║███████║
             ╚═╝     ╚═╝╚══════╝╚═╝     ╚═╝╚══════╝
-    
+
                 * . * . SDLG FILMS . * . *
                 ==========================
         """)
@@ -111,14 +111,14 @@ while True:
                         confirmacion_compra = input()
                         print("*------------------*")
                         if confirmacion_compra == "Y":
-                        
+
                             print("\n¿Cuántas copias de este producto calidad-precio desea comprar, caballero?")
                             print("*------------------*")
                             try:
                                 cantidad = int(input())
                             except ValueError:
                                 print("\n\n========================================================================================================================")
-                                print("Error:  El simbolo que ingreso no es compatible.")
+                                print("Error:  El símbolo que ingreso no es compatible.")
                                 continue
                             print("*------------------*")
                             if cantidad <= peliculas_cantidad[opcion_pelicula]:
@@ -143,7 +143,7 @@ while True:
                                         confirmacion_compra_3 = input()
                                         print("*------------------*")
                                         if confirmacion_compra_3 == "Y":
-                                        
+
                                             print(" *Gracias por su compra, distinguido caballero. :]")
                                             print("\n\n¿De cuánto es su distancia? Coloquelo en kilometros.")
                                             print("*------------------*")
@@ -151,7 +151,7 @@ while True:
                                                 distancia = int(input())
                                             except ValueError:
                                                 print("\n\n========================================================================================================================")
-                                                print("Error: El simbolo introducido no es compatible")
+                                                print("Error: El símbolo introducido no es compatible")
                                                 continue
                                             total_compra = calcular_total_compra(distancia)
                                             print("\n¿Desea utilizar algún código de descuento? Escriba <Y> para sí o <N> para no.")
@@ -161,9 +161,9 @@ while True:
                                             if opcion_codigo == "Y":
                                                 codigo_descuento="m"
                                                 while codigo_descuento not in ("0", "GRASA"):
-                                                
+
                                                     print("\n========================================================================================================================")
-    
+
                                                     print("Ingrese el código de descuento: \nEn caso de querer salir presione <0>")
                                                     print("*------------------*")
                                                     codigo_descuento = input() 
@@ -175,23 +175,23 @@ while True:
                                                         print("Cargando...")
                                                     else:
                                                         print("\n\n========================================================================================================================")
-                                                        print("Error: No es el coodigo correcto")
+                                                        print("Error: No es el código correcto")
                                                         continue
                                                     print("\n\n========================================================================================================================")
-    
+
                                             elif opcion_codigo == "N":
                                                 total_descuento = total_compra
-    
+
                                                 print("\n\n========================================================================================================================")
                                             else:
-                                                print("Error: El simbolo que ingreso no es compatible vuelve a intentar")
+                                                print("Error: El símbolo que ingreso no es compatible vuelve a intentar")
                                             print(r"""
                                                     ༺══════════════༻
                                                     Resumen de compra
                                                     ༺══════════════༻
-    
+
                                                     """)
-                                            print("\n     ── Peliculas ──\n")
+                                            print("\n     ── Películas ──\n")
                                             for i, p in carrito.items():
                                                 print(i," ", p,"Unidades    $", calcular_precio_pelicula(i))
                                             print("\n──────────────────────────────────────")
@@ -200,13 +200,13 @@ while True:
                                             print("Descuento: $", calcular_descuento(total_compra,opcion_codigo,codigo_descuento))
                                             print("Su subtotal es de", total_compra)
                                             print("\n──────────────────────────────────────")
-    
+
                                             print("\nTotal: $", total_descuento)
                                             print("\n\n========================================================================================================================")
                                             compra="1"
                                             carrito.clear()
-    
-    
+
+
                                         elif confirmacion_compra_3 == "N":
                                             print("\n¿Quieres salir? Escriba <Y> para sí o <N> para no.")
                                             print("*------------------*")
@@ -224,7 +224,7 @@ while True:
                                                 print("\n\n========================================================================================================================")
                                                 print("Error: Vuelva a intentar.")
                                                 continue
-                                            
+
                                         else:
                                             print("\n\n========================================================================================================================")
                                             print("Error: Reiniciando...")
@@ -232,7 +232,7 @@ while True:
                                 else:
                                     print("\n\n========================================================================================================================")
                                     print("Error: Reiniciando...")
-    
+
                             else:
                                 print("\n\n========================================================================================================================")
                                 print("No hay suficientes copias disponibles.")
@@ -242,13 +242,13 @@ while True:
                         else:
                             print("\n\n========================================================================================================================")
                             print("Error: Compra cancelada...")
-    
-    
+
+
                     else: 
                         print("\n\n========================================================================================================================")
                         print("Error: No tenemos esa película disponible.")
-    
-    
+
+
             # Administrador
             elif user == "admin":
                 while True:
@@ -263,7 +263,7 @@ while True:
                     print("*------------------*")
                     contraseña_admin = input()
                     print("*------------------*")
-    
+
                     if user_admin == usuario and contraseña_admin == contraseña:
                         while True:
                             print("\n\n========================================================================================================================")
@@ -271,7 +271,7 @@ while True:
                             print("*------------------*")
                             respuesta = input()
                             print("*------------------*")
-    
+
                             if respuesta == "1":
                                 while True:
                                     print("\n\n========================================================================================================================")
@@ -288,10 +288,10 @@ while True:
                                         precio = int(input())
                                     except ValueError:
                                         print("\n\n========================================================================================================================")
-                                        print("Error: El simbolo introducido no es compatible")
-    
+                                        print("Error: El símbolo introducido no es compatible")
+
                                     peliculas_precio[nuevo_articulo] = precio
-    
+
                             elif respuesta == "2":
                                 while True:
                                     print("\n\n========================================================================================================================")
@@ -299,14 +299,14 @@ while True:
                                     print("*------------------*")
                                     respuesta = input()
                                     print("*------------------*")
-    
+
                                     if respuesta == "1":
                                         while True:
                                             print("\n\n========================================================================================================================")
-                                            print("Estas son las peliculas que tienes:\n")
+                                            print("Estas son las películas que tienes:\n")
                                             for i,j in peliculas_cantidad.items():
                                                 print(i,": ",j)
-                                            print("\n¿Cuál es la pelicula que quieres modificar? Cancelar con <0>")
+                                            print("\n¿Cuál es la película que quieres modificar? Cancelar con <0>")
                                             print("*------------------*")
                                             modificar_pelicula = input()
                                             print("*------------------*")
@@ -319,13 +319,13 @@ while True:
                                                     cantidad_producto = int(input())
                                                 except ValueError:
                                                     print("\n\n========================================================================================================================")
-                                                    print("Error: El simbolo introducido no es compatible")
+                                                    print("Error: El símbolo introducido no es compatible")
                                                 print("*------------------*")
                                                 peliculas_cantidad[modificar_pelicula] = cantidad_producto
                                             else:
                                                 print("\n\n========================================================================================================================")
                                                 print("Error: La película que escribiste no está guardada. Tienes que iniciar esa película antes de modificarla. En caso contrario vuelva a intentarlo.")
-    
+
                                     elif respuesta == "2":
                                         while True:
                                             print("\n\n========================================================================================================================")
@@ -345,7 +345,7 @@ while True:
                                                     cantidad_producto = int(input())
                                                 except ValueError:
                                                     print("\n\n========================================================================================================================")
-                                                    print("Error: El simbolo introducido no es compatible")
+                                                    print("Error: El símbolo introducido no es compatible")
                                                 print("*------------------*")
                                                 if cantidad_producto <= peliculas_cantidad[modificar_pelicula]:
                                                     peliculas_cantidad[modificar_pelicula] -= cantidad_producto
@@ -355,7 +355,7 @@ while True:
                                             else:
                                                 print("\n\n========================================================================================================================")
                                                 print("Error: La película que escribiste no está guardada. Tienes que iniciar esa película antes de modificarla. En caso contrario vuelva a intentar.")
-    
+
                                     elif respuesta == "3":
                                         while True:
                                             print("\n\n========================================================================================================================")
@@ -375,13 +375,13 @@ while True:
                                                     cantidad_producto = int(input())
                                                 except ValueError:
                                                     print("\n\n========================================================================================================================")
-                                                    print("Error: El simbolo introducido no es compatible")
+                                                    print("Error: El símbolo introducido no es compatible")
                                                 print("*------------------*")
                                                 peliculas_cantidad[modificar_pelicula] += cantidad_producto
                                             else:
                                                 print("\n\n========================================================================================================================")
                                                 print("Error: La película que pusiste no está guardada. Tienes que iniciar esa película antes de modificarla. En caso contrario vuelva a intentar.")
-    
+
                                     elif respuesta == "4":
                                         while True:
                                             print("\n\n========================================================================================================================")
@@ -402,7 +402,7 @@ while True:
                                                 print("Error: La película que pusiste no está guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
                                     elif respuesta == "0":
                                         break
-                                    
+
                             elif respuesta == "3":
                                 while True:
                                     print("\n\n========================================================================================================================")
@@ -416,15 +416,15 @@ while True:
                                     if modificar_pelicula == "0":
                                         break
                                     if modificar_pelicula in peliculas_cantidad:
-                                        print("\n¿Cual es el nuevo precio?")
+                                        print("\n¿Cuál es el nuevo precio?")
                                         print("*------------------*")
                                         try:
                                             precio = int(input())
                                             print("*------------------*")
                                         except ValueError:
                                             print("\n\n========================================================================================================================")
-                                            print("Error: El simbolo introducido no es compatible")
-    
+                                            print("Error: El símbolo introducido no es compatible")
+
                                         if precio > 0:
                                             peliculas_precio[modificar_pelicula] = precio
                                         else:
@@ -433,11 +433,11 @@ while True:
                                     else:
                                         print("\n\n========================================================================================================================")
                                         print("Error: La película que pusiste no esta guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
-    
+
                             elif respuesta == "0":
                                 user = 0
                                 break
-                            
+
                             else:
                                 print("\n\n========================================================================================================================")
                                 print("Error: El número que ingresaste no es válido. Intenta con otro número.")
@@ -450,4 +450,3 @@ while True:
     except:
         print("Error: No conocido vuelva a intentar")
         continue
-    
