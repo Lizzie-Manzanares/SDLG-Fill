@@ -250,129 +250,199 @@ while True:
     # Administrador
     elif user == "admin":
         while True:
+            print("\n\n========================================================================================================================")
             if user == 0:
                 break
-            print("Ingrese usuario: Pon <0> para cancelar")
+            print("\nIngrese usuario: Pon <0> para cancelar")
+            print("*------------------*")
             user_admin = input()
-            print("Ingrese contraseña:")
+            print("*------------------*")
+            print("\nIngrese contraseña:")
+            print("*------------------*")
             contraseña_admin = input()
+            print("*------------------*")
 
             if user_admin == usuario and contraseña_admin == contraseña:
                 while True:
-                    print("Bienvenido a SDLG Films.\n¿Está interesado en modificar su repertorio de películas?\n\n ([1] Dar de alta nuevos artículos)\n ([2] Cambiar la cantidad de un artículo existente)\n ([3] Cambiar el precio de un artículo)\n ([0] ← Cerrar sesión)")
+                    print("\n\n========================================================================================================================")
+                    print("       ◇ ◆ ◇ Bienvenido a SDLG Films ◇ ◆ ◇\n    ¿Está interesado en modificar su repertorio de película\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n([1] Dar de alta nuevos artículos)\n ([2] Cambiar la cantidad de un artículo existente)\n ([3] Cambiar el precio de un artículo)\n ([0] ← Cerrar sesión)")
+                    print("*------------------*")
                     respuesta = input()
+                    print("*------------------*")
 
                     if respuesta == "1":
                         while True:
+                            print("\n\n========================================================================================================================")
                             print("¿Cuál es el nombre del nuevo artículo? Cancelar con '0'")
+                            print("*------------------*")
                             nuevo_articulo = input()
+                            print("*------------------*")
                             if nuevo_articulo == "0":
                                 break
                             peliculas_cantidad[nuevo_articulo] = "1"
                             print("¿Cuánto costará este artículo?")
-                            precio = int(input())
+                            print("*------------------*")
+                            try:
+                                precio = int(input())
+                            except ValueError:
+                                print("\n\n========================================================================================================================")
+                                print("Error: El simbolo introducido no es compatible")
+                            
                             peliculas_precio[nuevo_articulo] = precio
 
                     elif respuesta == "2":
                         while True:
+                            print("\n\n========================================================================================================================")
                             print("¿Qué quieres hacer?\n\n ([1] Poner la cantidad de artículos existentes de una pelicula directamente)\n ([2] Restarle al total)\n ([3] Sumarle al total)\n ([4] Quitar un producto)\n ([0] ← Regresar)")
+                            print("*------------------*")
                             respuesta = input()
+                            print("*------------------*")
 
                             if respuesta == "1":
                                 while True:
-                                    print("Estas son las peliculas que tienes:")
+                                    print("\n\n========================================================================================================================")
+                                    print("Estas son las peliculas que tienes:\n")
                                     for i,j in peliculas_cantidad.items():
                                         print(i,": ",j)
-                                    print("¿Cuál es la pelicula que quieres modificar? Cancelar con <0>")
+                                    print("\n¿Cuál es la pelicula que quieres modificar? Cancelar con <0>")
+                                    print("*------------------*")
                                     modificar_pelicula = input()
+                                    print("*------------------*")
                                     if modificar_pelicula == "0":
                                         break
                                     if modificar_pelicula in peliculas_cantidad:
                                         print("¿Cuál es la cantidad que tienes en la tienda?")
-                                        cantidad_producto = int(input())
+                                        print("*------------------*")
+                                        try:
+                                            cantidad_producto = int(input())
+                                        except ValueError:
+                                            print("\n\n========================================================================================================================")
+                                            print("Error: El simbolo introducido no es compatible")
+                                        print("*------------------*")
                                         peliculas_cantidad[modificar_pelicula] = cantidad_producto
                                     else:
-                                        print("La película que escribiste no está guardada. Tienes que iniciar esa película antes de modificarla. En caso contrario vuelva a intentarlo.")
+                                        print("\n\n========================================================================================================================")
+                                        print("Error: La película que escribiste no está guardada. Tienes que iniciar esa película antes de modificarla. En caso contrario vuelva a intentarlo.")
 
                             elif respuesta == "2":
                                 while True:
-                                    print("Estás son las películas:")
+                                    print("\n\n========================================================================================================================")
+                                    print("Estás son las películas:\n")
                                     for i,j in peliculas_cantidad.items():
                                         print(i,": ",j)
-                                    print("¿Cuál es la película que quieres modificar? Cancelar con '0'")
+                                    print("\n¿Cuál es la película que quieres modificar? Cancelar con '0'")
+                                    print("*------------------*")
                                     modificar_pelicula = input()
+                                    print("*------------------*")
                                     if modificar_pelicula == "0":
                                         break
                                     if modificar_pelicula in peliculas_cantidad:
-                                        print("¿De cuánto es la cantidad que quieres restar a la cantidad original?")
-                                        cantidad_producto = int(input())
+                                        print("\n¿De cuánto es la cantidad que quieres restar a la cantidad original?")
+                                        print("*------------------*")
+                                        try:
+                                            cantidad_producto = int(input())
+                                        except ValueError:
+                                            print("\n\n========================================================================================================================")
+                                            print("Error: El simbolo introducido no es compatible")
+                                        print("*------------------*")
                                         if cantidad_producto <= peliculas_cantidad[modificar_pelicula]:
                                             peliculas_cantidad[modificar_pelicula] -= cantidad_producto
                                         else:
-                                            print("Error: No hay suficientes películas en inventario. Vuelve a intentar")
+                                            print("\n\n========================================================================================================================")
+                                            print("Error: No hay suficientes películas en el inventario. Vuelve a intentar")
                                     else:
-                                        print("La película que escribiste no está guardada. Tienes que iniciar esa película antes de modificarla. En caso contrario vuelva a intentar.")
+                                        print("\n\n========================================================================================================================")
+                                        print("Error: La película que escribiste no está guardada. Tienes que iniciar esa película antes de modificarla. En caso contrario vuelva a intentar.")
 
                             elif respuesta == "3":
                                 while True:
-                                    print("Estás son las películas:")
+                                    print("\n\n========================================================================================================================")
+                                    print("Estás son las películas:\n")
                                     for i,j in peliculas_cantidad.items():
                                         print(i,": ",j)
-                                    print("¿Cuál es la película que quieres modificar? Cancelar con '0'")
+                                    print("\n¿Cuál es la película que quieres modificar? Cancelar con '0'")
+                                    print("*------------------*")
                                     modificar_pelicula = input()
+                                    print("*------------------*")
                                     if modificar_pelicula == "0":
                                         break
                                     if modificar_pelicula in peliculas_cantidad:
-                                        print("¿De cuánto es la cantidad que le deseas sumar a la cantidad original?")
-                                        cantidad_producto = int(input())
+                                        print("\n¿De cuánto es la cantidad que le deseas sumar a la cantidad original?")
+                                        print("*------------------*")
+                                        try:
+                                            cantidad_producto = int(input())
+                                        except ValueError:
+                                            print("\n\n========================================================================================================================")
+                                            print("Error: El simbolo introducido no es compatible")
+                                        print("*------------------*")
                                         peliculas_cantidad[modificar_pelicula] += cantidad_producto
                                     else:
-                                        print("La película que pusiste no está guardada. Tienes que iniciar esa película antes de modificarla. En caso contrario vuelva a intentar.")
+                                        print("\n\n========================================================================================================================")
+                                        print("Error: La película que pusiste no está guardada. Tienes que iniciar esa película antes de modificarla. En caso contrario vuelva a intentar.")
 
                             elif respuesta == "4":
                                 while True:
-                                    print("Estás son las películas:")
+                                    print("\n\n========================================================================================================================")
+                                    print("Estás son las películas:\n")
                                     for i in peliculas_cantidad:
                                         print(i)
-                                    print("¿Cuál es la película que deseas eliminar? Cancelar con <0>")
+                                    print("\n¿Cuál es la película que deseas eliminar? Cancelar con <0>")
+                                    print("*------------------*")
                                     eliminar_pelicula = input()
+                                    print("*------------------*")
                                     if eliminar_pelicula == "0":
                                         break
                                     if eliminar_pelicula in peliculas_cantidad:
                                         peliculas_cantidad.pop(eliminar_pelicula)
                                         peliculas_precio.pop(eliminar_pelicula)
                                     else:
-                                        print("La película que pusiste no está guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
+                                        print("\n\n========================================================================================================================")
+                                        print("Error: La película que pusiste no está guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
                             elif respuesta == "0":
                                 break
 
                     elif respuesta == "3":
                         while True:
-                            print("Estás son las películas:")
+                            print("\n\n========================================================================================================================")
+                            print("Estás son las películas:\n")
                             for i,j in peliculas_precio.items():
                                 print(i,":   $",j)
-                            print("¿Cuál es la película a la cual le deseas cambiar el precio? Cancelar con <0>")
+                            print("\n¿Cuál es la película a la cual le deseas cambiar el precio? Cancelar con <0>")
+                            print("*------------------*")
                             modificar_pelicula = input()
+                            print("*------------------*")
                             if modificar_pelicula == "0":
                                 break
                             if modificar_pelicula in peliculas_cantidad:
-                                print("¿Cual es el nuevo precio?")
-                                precio = int(input())
+                                print("\n¿Cual es el nuevo precio?")
+                                print("*------------------*")
+                                try:
+                                    precio = int(input())
+                                    print("*------------------*")
+                                except ValueError:
+                                    print("\n\n========================================================================================================================")
+                                    print("Error: El simbolo introducido no es compatible")
+                                
                                 if precio > 0:
                                     peliculas_precio[modificar_pelicula] = precio
                                 else:
-                                    print("El número que ingresaste no es aceptable. Intenta con otro numero mayor a 0")
+                                    print("\n\n========================================================================================================================")
+                                    print("Error: El número que ingresaste no es aceptable. Intenta con otro numero mayor a 0")
                             else:
-                                print("La película que pusiste no esta guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
+                                print("\n\n========================================================================================================================")
+                                print("Error: La película que pusiste no esta guardada. Tienes que iniciar esa pelicula antes de modificarla. En caso contrario vuelva a intentar.")
 
                     elif respuesta == "0":
                         user = 0
                         break
 
                     else:
+                        print("\n\n========================================================================================================================")
                         print("Error: El número que ingresaste no es válido. Intenta con otro número.")
             else:
-                print("El usuario y/o contraseña está mal. Vuelva a intentar.")
+                print("\n\n========================================================================================================================")
+                print("Error: El usuario y/o contraseña está mal. Vuelva a intentar.")
     else: 
+        print("\n\n========================================================================================================================")
         print("Error: El tipo de usuario que ingresaste no es válido. Vuelve a intentar.")
 
